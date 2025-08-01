@@ -20,6 +20,8 @@
     maxCharge: 1000000
     pricePerJoule: 0.0003S
   - type: Sprite
+    scale: 2, 2
+    color: FF6961
     offset: 0,0.5
     noRot: true
     sprite: _Mono/Structures/Machines/laserdrill.rsi
