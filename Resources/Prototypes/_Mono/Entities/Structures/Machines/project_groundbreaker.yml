@@ -1,0 +1,155 @@
+- type: entity
+  id: GroundBreaker
+  name: Project - G.R.O.U.N.D.BREAKER
+  parent: BaseMachine
+  description: An enourmous drill, with a tip sharp enough to pierce through the bluespace veil, even into other asteroids or sectors. It seems to have been made after centuries of drilling technology improvement, as the final frontier to drilling.
+  components:
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: -1000000
+  - type: PowerConsumer
+    voltage: High
+    drawRate: 125000
+  - type: ItemGenerator
+    prototypes:
+    - SpawnLootOresPOI
+    miningInterval: 15
+    powerDraw: 125000
+    requireExpedition: False
+  - type: Battery
+    maxCharge: 1000000
+    pricePerJoule: 0.0003S
+  - type: Sprite
+    offset: 0,0.5
+    noRot: true
+    sprite: _Mono/Structures/Machines/laserdrill.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: icon
+    - map: ["computerLayerScreen"]
+      state: unlit
+      shader: unshaded
+  - type: ItemSlots
+    slots:
+      output_slot:
+        name: Container
+        insertSound:
+          path: /Audio/Machines/cutter.ogg
+        ejectSound:
+          path: /Audio/Machines/tray_eject.ogg
+        whitelist:
+          tags:
+          - Ore
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: Transform
+    anchored: False
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.40,-0.40,0.40,0.40"
+        density: 750
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: PointLight
+    radius: 0.8
+    energy: 0.5
+    color: "#00AACC"
+
+- type: entity
+  name: random ores
+  id: SpawnLootOresPOI
+  parent: MarkerBasePlaceFree
+  suffix: "Laser Drill, 15"
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+      scale: 0.7, 0.7
+    - sprite: Objects/Materials/ore.rsi
+      state: plasma
+    - sprite: _NF/Markers/general.rsi
+      state: questionmark
+      color: red
+  - type: RandomSpawner
+    prototypes:
+    - GoldOre120
+    - Steelore120
+    - PlasmaOre120
+    - SilverOre120
+    - SpaceQuartz120
+    - UraniumOre120
+    - Coal120
+    chance: 0.8
+    offset: 0.0
+    rarePrototypes:
+    - BananiumOre1
+    - DiamondOre1
+    - BluespaceOre1
+    rareChance: 0.2
+
+- type: entity
+  parent: GoldOre
+  id: GoldOre120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
+- type: entity
+  parent: SteelOre
+  id: Steelore120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
+- type: entity
+  parent: PlasmaOre
+  id: PlasmaOre120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
+- type: entity
+  parent: SilverOre
+  id: SilverOre120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
+- type: entity
+  parent: SpaceQuartz
+  id: SpaceQuartz120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
+- type: entity
+  parent: UraniumOre
+  id: UraniumOre120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
