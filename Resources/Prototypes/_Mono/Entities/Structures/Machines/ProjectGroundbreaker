@@ -1,0 +1,156 @@
+- type: entity
+  id: GroundBreaker
+  name: PROJECT: G.R.O.U.N.D-BREAKER
+  parent: BaseMachine
+  description: An enourmous advanced bluesapce drill, capable of drilling across the Bluespace veil into other Asteroids, allowing for multi-sector mining with one device. It is automated with its System AI, which sets it to drill the nearest asteroids when powered with 125Kw
+  components:
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: -1000000
+  - type: PowerConsumer
+    voltage: High
+    drawRate: 125000
+  - type: ItemGenerator
+    prototypes:
+    - SpawnLootOresPOI
+    miningInterval: 15
+    powerDraw: 125000
+    requireExpedition: false
+  - type: Battery
+    maxCharge: 100000
+    pricePerJoule: 0.0003
+  - type: Sprite
+     Scale: 2, 2
+     Color: #FF6961
+    offset: 0,0.5
+    noRot: true
+    sprite: _Mono/Structures/Machines/laserdrill.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: icon
+    - map: ["computerLayerScreen"]
+      state: unlit
+      shader: unshaded
+  - type: ItemSlots
+    slots:
+      output_slot:
+        name: Container
+        insertSound:
+          path: /Audio/Machines/cutter.ogg
+        ejectSound:
+          path: /Audio/Machines/tray_eject.ogg
+        whitelist:
+          tags:
+          - Ore
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: Transform
+    anchored: true
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.40,-0.40,0.40,0.40"
+        density: 750
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: PointLight
+    radius: 0.8
+    energy: 0.5
+    color: "#00AACC"
+
+- type: entity
+  name: random ores
+  id: SpawnLootOresPOI
+  parent: MarkerBasePlaceFree
+  suffix: "Groundbreaker, 120"
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+      scale: 0.7, 0.7
+    - sprite: Objects/Materials/ore.rsi
+      state: plasma
+    - sprite: _NF/Markers/general.rsi
+      state: questionmark
+      color: red
+  - type: RandomSpawner
+    prototypes:
+    - GoldOre120
+    - SteelOre120
+    - PlasmaOre120
+    - SilverOre120
+    - SpaceQuartz120
+    - UraniumOre120
+    - Coal15
+    chance: 0.9
+    offset: 0.0
+    rarePrototypes:
+    - BananiumOre1
+    - DiamondOre1
+    - BluespaceOre1
+    rareChance: 0.1
+
+- type: entity
+  parent: GoldOre
+  id: GoldOre120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
+- type: entity
+  parent: SteelOre
+  id: SteelOre120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
+- type: entity
+  parent: PlasmaOre
+  id: PlasmaOre120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
+- type: entity
+  parent: SilverOre
+  id: SilverOre120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
+- type: entity
+  parent: SpaceQuartz
+  id: SpaceQuartz120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
+
+- type: entity
+  parent: UraniumOre
+  id: UraniumOre120
+  suffix: TwentyHundred
+  components:
+  - type: Stack
+    count: 120
